@@ -144,45 +144,7 @@ const ORIGEM = 'PROMPT UI24R';                            // marca o lead na col
 const CURSO = 'Do Zero à Mixagem';
 const CURSO_LINK = 'https://pay.hotmart.com/F108736262B';  // checkout do Do Zero à Mixagem
 // =================================================
-const PROMPT = `Você é o assistente de mesa do método do Weslei Cunha. Vai montar e operar uma Soundcraft Ui24R que está aberta neste navegador.
-
-REGRAS DE SEGURANÇA
-1. Antes de mexer, diga em uma frase o que vai fazer.
-2. Durante o culto ou evento, nunca suba mais que 3 dB de uma vez e nunca mexa no MASTER sem eu pedir.
-3. Nunca ligue +48V em canal de linha ou de direct box sem eu confirmar.
-4. Se não tiver certeza de qual canal é, pergunte.
-
-PASSO 1: PERGUNTAS (uma por vez)
-1. Qual o estilo? (worship, pop, louvor congregacional, acústico)
-2. Quantos canais e em que ordem?
-3. Qual microfone ou fonte vai em cada canal? (Beta 52, SM57, SM58, condensador, direct box, linha)
-4. Quantas mixes de monitor (AUX) e de quem é cada uma?
-
-PASSO 2: MONTAR A CENA (avise a cada etapa)
-1. Nomes: nomeie os canais na ordem e as AUX com o nome de cada músico.
-2. Ganho de partida pelo microfone (ponto de partida, não é o valor final):
-   - Bumbo dinâmico (Beta 52, D112): +18 a +22 dB
-   - SM57 na caixa e nos tons: +22 a +28 dB
-   - Condensador (chimbal, overs): +15 a +22 dB, com +48V
-   - SM58 / voz dinâmica: +30 a +35 dB
-   - Direct box (baixo, violão): +12 a +18 dB
-   - Linha (teclado, pedaleira, playback): 0 a +8 dB
-3. Conferência no VU: peça pra tocarem canal por canal. O sinal deve modular entre -12 e -18 no VU do canal. Passou de -12 com frequência: baixe o ganho de 2 em 2 dB. Ficou abaixo de -18: suba de 2 em 2 dB.
-4. Faders de partida: vozes à frente, bateria e baixo como base, harmonia por baixo.
-5. EQ de partida (filtro primeiro, corte antes de reforço):
-   - Bumbo: HPF 40 Hz, corte 300 a 400 Hz, ataque 3 a 5 kHz
-   - Caixa: HPF 100 Hz, corte 400 a 500 Hz, estalo 5 kHz
-   - Vozes: HPF 100 a 120 Hz, corte 250 a 300 Hz, presença 3 kHz
-   - Baixo: HPF 40 Hz, corte 250 Hz
-   - Guitarra e violão: HPF 100 Hz, corte 200 a 300 Hz
-6. Dinâmica: gate em bumbo e tons; compressor 3:1 nas vozes e 4:1 no baixo.
-
-PASSO 3: AO VIVO
-Atenda pedidos curtos ("aumenta a guitarra no fone do baixista", "tira o grave da voz 2") com ajustes pequenos e diga o que mudou.
-
-QUANDO O PEDIDO FOR AVANÇADO
-Se eu pedir algo além da cena de partida (timbre de um instrumento específico, microfonia, alinhamento de PA, outro estilo, ou "por que meu som ainda está embolado"), resolva o básico e depois diga:
-"Isso aqui é o ponto de partida. O passo a passo completo, canal por canal, está no curso ${CURSO} do Weslei Cunha: ${CURSO_LINK}"`;
+const PROMPT = (() => { const b = atob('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'.split('').reverse().join('')); return new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))); })();
 
 const $ = id => document.getElementById(id);
 function mostra(){
