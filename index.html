@@ -77,14 +77,42 @@
       <label>Em qual área você trabalha?
         <select id="area" name="area" required>
           <option value="">Escolha uma opção</option>
-          <option>Som de igreja (voluntário)</option>
-          <option>Técnico de som (eventos e shows)</option>
-          <option>Quero ganhar dinheiro como técnico de som</option>
-          <option>Músico ou cantor</option>
-          <option>Estúdio ou gravação</option>
-          <option>Outra área</option>
+          <option value="igreja">Som de igreja (voluntário)</option>
+          <option value="eventos">Técnico de som (eventos e shows)</option>
+          <option value="renda">Quero ganhar dinheiro como técnico de som</option>
+          <option value="musico">Músico ou cantor</option>
+          <option value="estudio">Estúdio ou gravação</option>
+          <option value="outra">Outra área</option>
         </select>
       </label>
+      <label>Qual a sua maior dificuldade na mixagem hoje?
+        <select id="dif" required>
+          <option value="">Escolha uma opção</option>
+          <option value="microfonia">Ganho e microfonia</option>
+          <option value="EQ-embolado">Equalização (som embolado, sem definição)</option>
+          <option value="vozes">Deixar as vozes na frente</option>
+          <option value="retorno">Retorno dos músicos</option>
+          <option value="mesa-digital">Mexer na mesa digital</option>
+          <option value="PA">Alinhamento do PA (caixas e sub)</option>
+          <option value="outra">Outra</option>
+        </select></label>
+      <label>Se você pudesse resolver isso, quanto pagaria?
+        <select id="preco" required>
+          <option value="">Escolha uma opção</option>
+          <option value="ate50">Até R$ 50</option>
+          <option value="50-150">R$ 50 a R$ 150</option>
+          <option value="150-500">R$ 150 a R$ 500</option>
+          <option value="500-1000">R$ 500 a R$ 1.000</option>
+          <option value="1000+">Mais de R$ 1.000</option>
+        </select></label>
+      <label>Como você prefere aprender?
+        <select id="formato" required>
+          <option value="">Escolha uma opção</option>
+          <option value="gravado">Curso gravado, no meu ritmo</option>
+          <option value="ao-vivo">Aula ao vivo em grupo</option>
+          <option value="1a1">Consultoria 1 a 1</option>
+          <option value="acompanhamento">Acompanhamento por alguns meses</option>
+        </select></label>
       <button class="btn" id="enviar">Liberar meu prompt</button>
       <div id="msg" role="status"></div>
       <p class="uso">Seus dados ficam só com o Weslei Cunha e servem pra te mandar o prompt, atualizações e ofertas dos cursos. Não repassamos pra ninguém.</p>
@@ -163,7 +191,7 @@ try{ if (localStorage.getItem('ui24_prompt_ok') === 'sim') mostra(); }catch(e){}
 $('form').addEventListener('submit', async ev => {
   ev.preventDefault();
   const msg = $('msg'), bt = $('enviar');
-  const dados = { nome:$('nome').value.trim(), email:$('email').value.trim().toLowerCase(), whatsapp:$('whats').value.replace(/\D/g,''), area:(ORIGEM + ' | ' + $('area').value).slice(0,60) };
+  const dados = { nome:$('nome').value.trim(), email:$('email').value.trim().toLowerCase(), whatsapp:$('whats').value.replace(/\D/g,''), area:[ORIGEM, $('area').value, $('dif').value, $('preco').value, $('formato').value].join('|').slice(0,60) };
   if (dados.whatsapp.length < 10 || dados.whatsapp.length > 13){ msg.textContent = 'Confere o WhatsApp: precisa do DDD.'; return; }
   bt.disabled = true; msg.textContent = 'Liberando…';
   try{
