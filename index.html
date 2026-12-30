@@ -39,6 +39,17 @@
   .guia h3{font-size:17px;font-weight:900;line-height:1.2}
   .guia p{font-size:14px;margin-top:6px;line-height:1.4}
   .guia .preco{color:var(--txt);font-weight:800;font-size:15px;margin-top:8px}
+  .leva{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+  .leva h3{font-size:16px;font-weight:900}
+  .leva ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:11px}
+  .leva li{position:relative;padding-left:28px;font-size:15px;line-height:1.35}
+  .leva li::before{content:"✓";position:absolute;left:0;top:0;color:var(--verde);font-weight:900;font-size:17px}
+  .leva li span{display:block;color:var(--sub);font-size:13.5px}
+  .valor{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;display:grid;gap:2px}
+  .valor s{color:var(--sub);font-size:14px}
+  .valor strong{font-size:27px;font-weight:900;line-height:1.15}
+  .valor span{font-size:15px}
+  .valor em{font-style:normal;color:var(--amar);font-weight:800;font-size:13.5px;margin-top:4px}
   .btn.verm{background:#e0244f;margin-top:18px}
   .btn.so{background:transparent;border:1.5px solid var(--azul2);color:var(--txt);margin-top:12px;font-size:16px}
   .link-guia{display:block;margin-top:14px;font-size:14px;color:var(--sub);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:10px}
@@ -88,10 +99,19 @@
       <div>
         <h3>Guia Prático da Equalização Perfeita 2.0</h3>
         <p>A IA monta a cena. O guia mostra o passo a passo pra equalizar cada instrumento e deixar o som limpo, com aulas em vídeo.</p>
-        <p class="preco">12x de R$ 4,86 ou R$ 47 à vista</p>
-      </div>
+        </div>
     </div>
-    <a class="btn verm" id="comGuia" href="https://pay.hotmart.com/S107270646T?src=prompt-ui24r" target="_blank" rel="noopener">Quero o prompt + o Guia da Equalização<small>prompt grátis + guia por 12x de R$ 4,86</small></a>
+    <div class="leva">
+      <h3>O que vem no guia</h3>
+      <ul>
+        <li><b>Guia em PDF</b><span>1 página por instrumento, com o ajuste de partida</span></li>
+        <li><b>Minicurso de equalização</b><span>em vídeo, a base pra equalizar qualquer instrumento</span></li>
+        <li><b>2 multitracks pra estudo</b><span>faixas reais pra treinar em casa</span></li>
+        <li><b>Comunidade no WhatsApp</b><span>pra trocar ideia com outros técnicos</span></li>
+      </ul>
+      <div class="valor"><s>De R$ 47</s><strong>12x de R$ 4,03</strong><span>ou R$ 39 à vista</span><em>Desconto só nesta página</em></div>
+    </div>
+    <a class="btn verm" id="comGuia" href="https://pay.hotmart.com/S107270646T?off=bs3dta5h&amp;src=prompt-ui24r" target="_blank" rel="noopener">Quero o prompt + o Guia da Equalização<small>prompt grátis + guia por 12x de R$ 4,03</small></a>
     <button class="btn so" id="soPrompt" type="button">Quero só o prompt, grátis</button>
     <p class="nota">O guia abre na Hotmart em outra aba. O prompt aparece aqui nos dois casos.</p>
   </section>
@@ -101,7 +121,7 @@
     <p>Copie o prompt e cole numa IA que controla o navegador do seu computador.</p>
     <button class="btn" id="copiar" type="button" style="margin-top:20px">Copiar o prompt</button>
     <a class="btn sec" id="zap" target="_blank" rel="noopener">Mandar pro meu WhatsApp<small>pra abrir no computador da igreja</small></a>
-    <a class="link-guia" href="https://pay.hotmart.com/S107270646T?src=prompt-ui24r" target="_blank" rel="noopener">Quer terminar a mix também? <b>Guia da Equalização: 12x de R$ 4,86 →</b></a>
+    <a class="link-guia" href="https://pay.hotmart.com/S107270646T?off=bs3dta5h&amp;src=prompt-ui24r" target="_blank" rel="noopener">Quer terminar a mix também? <b>Guia da Equalização: de R$ 47 por R$ 39 →</b></a>
 
     <h2>Como usar</h2>
     <ol>
