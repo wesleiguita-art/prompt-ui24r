@@ -201,6 +201,9 @@
  bs.forEach(b=>b.addEventListener('click',()=>{auto=false; ir(+b.dataset.i);}));
  setInterval(()=>{ if(auto) ir((i+1)%imgs.length); },2600);})();
 const CHECKOUT = ''; // link da Hotmart quando o produto for criado
+const PIXEL = ''; // id do pixel da Meta (BR) quando estiver definido
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Cena Sob Medida'});}
+document.addEventListener('click',e=>{const a=e.target.closest('#comprar');if(a&&CHECKOUT){try{fbq('track','InitiateCheckout',{content_name:'Cena Sob Medida'})}catch(_){}}});
 document.querySelectorAll('a.btn').forEach(b=>{
   if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
   else if(b.id==='comprar') b.addEventListener('click',e=>{e.preventDefault(); alert('As vagas abrem em instantes. Volta daqui a pouco!');});
