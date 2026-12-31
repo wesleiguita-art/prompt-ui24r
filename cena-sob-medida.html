@@ -19,7 +19,7 @@
   p{color:var(--sub);font-size:16px;line-height:1.55;margin-top:14px}
   p b{color:var(--txt)}
   .u{text-decoration:underline;text-decoration-color:var(--verde);text-underline-offset:4px;color:var(--txt);font-weight:600}
-  .shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6);margin-top:22px}
+  .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6);margin-top:22px}
   .leg{font-size:12.5px;color:var(--sub);margin-top:8px}
   .pill{display:inline-block;background:var(--verde);color:#04120a;font-weight:800;border-radius:8px;padding:9px 14px;margin-top:16px;font-size:15px}
   .escuro{background:linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -27,7 +27,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
   .card h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;color:var(--azul2)}
   .card p{margin-top:6px;font-size:15px}
-  .card img{width:100%;border-radius:10px;margin-top:12px;border:1px solid var(--line)}
+  .card img{width:100%;height:auto;display:block;border-radius:10px;margin-top:12px;border:1px solid var(--line)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
   .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
   .chips span.on{border-color:var(--azul);color:#fff;background:#11214a}
@@ -58,6 +58,16 @@
   .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
   .faq summary{font-weight:700;font-size:15px;cursor:pointer}
   .faq p{font-size:14.5px;margin-top:8px}
+  .mesa-show{margin-top:22px;background:#05070c;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  .mesa-show .tela{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000}
+  .mesa-show .tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+  .mesa-show .tela img.on{opacity:1}
+  .mesa-show .tela span{position:absolute;left:8px;top:8px;background:rgba(5,7,12,.85);border:1px solid var(--azul);color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:5px 9px;z-index:2}
+  .abas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .abas button{background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:9px 4px;cursor:pointer;line-height:1.2}
+  .abas button small{display:block;font-weight:600;font-size:10.5px;color:var(--sub)}
+  .abas button.on{border-color:var(--azul);background:#11214a}
+  .abas button:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
   footer{padding:26px 20px 40px;text-align:center;color:var(--sub);font-size:12.5px}
 </style>
 </head>
@@ -67,8 +77,22 @@
   <div class="w">
     <h1 class="t"><span class="az">CHEGA</span> DE MONTAR A CENA <span class="hl">DO ZERO</span> TODO CULTO.</h1>
     <p>Você me diz a <b>mesa</b>, o que entra em <b>cada canal</b> e o <b>estilo</b>. Eu monto a cena sob medida pra sua banda e te entrego <span class="u">pronta pra importar</span>.</p>
-    <img class="shot" src="img/ui24r-mixer.jpg" alt="Tela real da Soundcraft Ui24R com os canais nomeados: bumbo, caixa, esteira, chimbal, tom, surdo, overs, baixo e guitarras" width="860" height="440">
-    <div class="leg">Tela real da Ui24R: cena montada com os canais nomeados na ordem da banda.</div>
+    <div class="mesa-show" aria-label="Telas reais dos editores das mesas atendidas">
+      <div class="tela" id="tela">
+        <span id="tela-nome">Soundcraft Ui24R · Ui16 · Ui12</span>
+        <img class="on" src="img/ui24r-mixer.jpg" alt="Tela real da Soundcraft Ui24R com os canais nomeados" width="860" height="440">
+        <img src="img/x32-mixer.jpg" alt="Tela real do X32-Edit com uma cena de pagode montada" width="1214" height="700">
+        <img src="img/xr18-mixer.jpg" alt="Tela real da Behringer XR18 aberta no Mixing Station" width="534" height="500">
+        <img src="img/wing-mixer.jpg" alt="Tela real do WING-Edit com os canais nomeados" width="1456" height="790">
+      </div>
+      <div class="abas" role="tablist">
+        <button class="on" data-i="0" data-n="Soundcraft Ui24R · Ui16 · Ui12">Ui24R<small>Ui16 · Ui12</small></button>
+        <button data-i="1" data-n="Behringer X32 · Midas M32">X32<small>M32</small></button>
+        <button data-i="2" data-n="Behringer XR18 · XR16 · XR12 · MR18 · MR12">XR18<small>XR · MR</small></button>
+        <button data-i="3" data-n="Behringer Wing (em breve)">Wing<small>em breve</small></button>
+      </div>
+    </div>
+    <div class="leg">Telas reais dos editores. Toque na sua mesa.</div>
     <p>Você só importa, confere na passagem e toca o culto. <b>Sem perder o ensaio nomeando canal por canal.</b></p>
     <span class="pill">→ 3 CENAS NO PACOTE · VEJA ABAIXO</span>
   </div>
@@ -80,7 +104,7 @@
     <p>Tá tudo na cena. <span class="u">Abriu, importou, passou o som.</span></p>
     <h2 class="t t2" style="margin-top:30px">NA PRÁTICA, A SUA CENA <span class="az">CHEGA ASSIM:</span></h2>
     <div class="cards">
-      <div class="card"><h3>Canais nomeados e organizados</h3><p>Na ordem da sua banda, com cor por família: bateria, percussão, harmonia e vozes.</p><img src="img/x32-mixer.jpg" alt="Tela real do X32-Edit com uma cena de pagode: kick, caixa, surdo, repique, rebolo, pandeiro, conga, baixo, cavaco, vozes" width="1215" height="700" loading="lazy"><div class="leg">Tela real do X32-Edit: cena de pagode com surdo, repique, rebolo, pandeiro e cavaco.</div></div>
+      <div class="card"><h3>Canais nomeados e organizados</h3><p>Na ordem da sua banda, com cor por família: bateria, percussão, harmonia e vozes.</p><img src="img/x32-mixer.jpg" alt="Tela real do X32-Edit com uma cena de pagode: kick, caixa, surdo, repique, rebolo, pandeiro, conga, baixo, cavaco, vozes" width="1214" height="700" loading="lazy"><div class="leg">Tela real do X32-Edit: cena de pagode com surdo, repique, rebolo, pandeiro e cavaco.</div></div>
       <div class="card"><h3>Pré-equalização pelo meu guia</h3><p>Filtro, corte e reforço no lugar certo pra cada fonte, seguindo o Guia da Equalização. Você só ajusta no ouvido.</p><img src="img/x32-eq.jpg" alt="Curva de equalização real de um canal no X32-Edit" width="700" height="190" loading="lazy"></div>
       <div class="card"><h3>Retornos já endereçados</h3><p>Cada músico no AUX dele: o fone do baixista, o retorno da bateria, a voz principal.</p><img src="img/ui24r-retorno.jpg" alt="Tela real da Ui24R mostrando o AUX do baixista com os envios dos canais" width="860" height="440" loading="lazy"></div>
       <div class="card"><h3>Ganho, +48V e efeitos</h3><p>Ganho de partida por microfone, +48V só no condensador e direct box ativo, reverb e delay configurados pro estilo.</p></div>
@@ -169,6 +193,10 @@
 <footer>Weslei Cunha · técnico de áudio · Método FMA · @wesleicunha1<br>Telas reais dos editores das mesas. Soundcraft, Behringer e Midas são marcas dos seus donos.</footer>
 
 <script>
+(function(){const imgs=[...document.querySelectorAll('#tela img')], bs=[...document.querySelectorAll('.abas button')], nome=document.getElementById('tela-nome'); let i=0, auto=true;
+ function ir(n){i=n; imgs.forEach((im,k)=>im.classList.toggle('on',k===n)); bs.forEach((b,k)=>b.classList.toggle('on',k===n)); nome.textContent=bs[n].dataset.n;}
+ bs.forEach(b=>b.addEventListener('click',()=>{auto=false; ir(+b.dataset.i);}));
+ setInterval(()=>{ if(auto) ir((i+1)%imgs.length); },2600);})();
 const CHECKOUT = ''; // link da Hotmart quando o produto for criado
 document.querySelectorAll('a.btn').forEach(b=>{
   if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
