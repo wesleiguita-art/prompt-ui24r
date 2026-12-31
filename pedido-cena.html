@@ -96,6 +96,8 @@
             <option value="mr18">Midas MR18</option><option value="mr12">Midas MR12</option></optgroup>
           <optgroup label="Behringer X32 / Midas M32">
             <option value="x32">X32 (Full, Compact, Producer ou Rack)</option><option value="m32">Midas M32 / M32R</option></optgroup>
+          <optgroup label="Behringer Wing">
+            <option value="wing">Wing (Full, Compact ou Rack)</option></optgroup>
         </select></label>
       <div id="area-canais" class="bloco" hidden>
         <h3 id="tit-canais">Canais</h3>
@@ -136,7 +138,7 @@ const MESAS = {
   ui24r:{n:'Ui24R',ch:22,aux:10}, ui16:{n:'Ui16',ch:16,aux:6}, ui12:{n:'Ui12',ch:12,aux:4},
   xr18:{n:'XR18',ch:18,aux:6}, xr16:{n:'XR16',ch:16,aux:4}, xr12:{n:'XR12',ch:12,aux:2},
   mr18:{n:'MR18',ch:18,aux:6}, mr12:{n:'MR12',ch:12,aux:4},
-  x32:{n:'X32',ch:32,aux:16}, m32:{n:'M32',ch:32,aux:16}
+  x32:{n:'X32',ch:32,aux:16}, m32:{n:'M32',ch:32,aux:16}, wing:{n:'Wing',ch:40,aux:16}
 };
 const $ = id => document.getElementById(id);
 const esc = t => t.replace(/[|;]/g,'/');
