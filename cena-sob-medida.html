@@ -3,160 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Cena sob medida pra sua mesa · Weslei Cunha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0a0c;--card:#15161a;--line:#26272d;--txt:#f2f3f5;--sub:#9a9ca5;--azul:#2f7bff;--azul2:#5d9bff;--verde:#25d3a0;--amar:#ffc233;
-    --fonte:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  :root{--bg:#07080c;--bg2:#0d1220;--card:#121826;--line:#232c40;--txt:#f3f5f8;--sub:#a3abbb;--azul:#2f7bff;--azul2:#6aa2ff;--verde:#22c55e;--amar:#ffc233}
   *{box-sizing:border-box;margin:0}
-  html,body{background:var(--bg);color:var(--txt);font-family:var(--fonte);-webkit-font-smoothing:antialiased}
-  main{max-width:460px;margin:0 auto;padding:28px 20px 48px;text-align:center}
-  .logo{font-weight:900;font-style:italic;font-size:20px}
-  .logo span{font-style:normal;font-weight:600;font-size:11px;letter-spacing:3px;color:var(--sub);margin-left:6px}
-  h1{font-size:30px;font-weight:900;font-style:italic;margin:16px 0 10px;line-height:1.1;text-wrap:balance}
-  h1 span{color:var(--azul)}
-  h2{font-size:18px;font-weight:900;margin:26px 0 10px;text-align:left}
-  p{color:var(--sub);font-size:16px;line-height:1.5}
+  html,body{background:var(--bg);color:var(--txt);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  section{padding:44px 20px}
+  .w{max-width:520px;margin:0 auto;text-align:center}
+  .t{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.02;font-size:44px;text-wrap:balance}
+  .t2{font-size:36px}
+  .hl{background:var(--azul);color:#fff;padding:0 8px;border-radius:6px;display:inline-block}
+  .az{color:var(--azul2)} .vd{color:var(--verde)}
+  p{color:var(--sub);font-size:16px;line-height:1.55;margin-top:14px}
   p b{color:var(--txt)}
-  .selo{display:inline-block;background:var(--verde);color:#04130e;font-weight:900;font-size:13px;letter-spacing:1px;border-radius:6px;padding:6px 10px;margin-top:18px}
-  form{display:grid;gap:12px;margin-top:22px;text-align:left}
-  label{font-size:14px;font-weight:700;display:grid;gap:6px}
-  input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:17px;padding:14px;width:100%}
-  input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
-  .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;text-align:center;text-decoration:none;cursor:pointer}
-  .btn small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:3px}
-  .btn.sec{background:var(--card);border:1px solid var(--line);margin-top:10px}
-  .btn[disabled]{opacity:.6;cursor:wait}
-  #msg{min-height:22px;font-size:14px;color:var(--amar);text-align:center}
-  .uso{font-size:12px;line-height:1.45;text-align:center}
-  ol{text-align:left;color:var(--sub);font-size:15px;line-height:1.5;padding-left:20px;display:grid;gap:8px}
-  ol b{color:var(--txt)}
-  pre{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.45;color:#d7d9df;white-space:pre-wrap;max-height:320px;overflow:auto;margin-top:12px}
-  .nota{font-size:13px;margin-top:16px}
-  [hidden]{display:none!important}
-  .guia{margin-top:20px;background:linear-gradient(180deg,#1b1012,#15161a);border:1px solid #5a1a2a;border-radius:16px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center}
-  .guia img{width:96px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);flex:none}
-  .guia h3{font-size:17px;font-weight:900;line-height:1.2}
-  .guia p{font-size:14px;margin-top:6px;line-height:1.4}
-  .guia .preco{color:var(--txt);font-weight:800;font-size:15px;margin-top:8px}
-  .leva{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
-  .leva h3{font-size:16px;font-weight:900}
-  .leva ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:11px}
-  .leva li{position:relative;padding-left:28px;font-size:15px;line-height:1.35}
-  .leva li::before{content:"✓";position:absolute;left:0;top:0;color:var(--verde);font-weight:900;font-size:17px}
-  .leva li span{display:block;color:var(--sub);font-size:13.5px}
-  .valor{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;display:grid;gap:2px}
-  .valor s{color:var(--sub);font-size:14px}
-  .valor strong{font-size:27px;font-weight:900;line-height:1.15}
-  .valor span{font-size:15px}
-  .valor em{font-style:normal;color:var(--amar);font-weight:800;font-size:13.5px;margin-top:4px}
-  .btn.verm{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:18px}
-  .btn.so{background:transparent;border:1.5px solid var(--azul2);color:var(--txt);margin-top:12px;font-size:16px}
-  .link-guia{display:block;margin-top:14px;font-size:14px;color:var(--sub);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:10px}
-  .link-guia b{color:#ff6b8b}
-
-  .app-ok{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
-  .app-ok ul{padding-left:4px;margin:0}
-  .app-ok li{color:var(--sub);font-size:15px;line-height:1.45;margin-left:18px}
-  .app-ok li b{color:var(--txt)}
-  .btn.abrir{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:20px;font-size:18px}
-
-  .canais{display:grid;gap:8px;margin-top:4px}
-  .ch{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center}
-  .ch b{font-size:14px;color:var(--azul2);text-align:center}
-  .ch input{padding:10px;font-size:15px;border-radius:10px}
-  .bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
-  .bloco h3{font-size:16px;font-weight:900}
-  .bloco p{font-size:13.5px}
-  .passos{display:flex;gap:6px;justify-content:center;margin-top:14px}
-  .passos span{width:34px;height:6px;border-radius:3px;background:var(--line)}
-  .passos span.on{background:var(--azul)}
-
-  .mesas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
-  .mesas div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
-  .mesas div small{display:block;color:var(--sub);font-weight:600;font-size:12px;margin-top:2px}
-  .mesas .ok{border-color:#1d6b4f}
-  .mesas .ok small{color:var(--verde)}
-  .breve{opacity:.55}
-  .faq{text-align:left;display:grid;gap:10px;margin-top:10px}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .faq summary{font-weight:800;font-size:15px;cursor:pointer}
+  .u{text-decoration:underline;text-decoration-color:var(--verde);text-underline-offset:4px;color:var(--txt);font-weight:600}
+  .shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6);margin-top:22px}
+  .leg{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .pill{display:inline-block;background:var(--verde);color:#04120a;font-weight:800;border-radius:8px;padding:9px 14px;margin-top:16px;font-size:15px}
+  .escuro{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .cards{display:grid;gap:14px;margin-top:22px;text-align:left}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;color:var(--azul2)}
+  .card p{margin-top:6px;font-size:15px}
+  .card img{width:100%;border-radius:10px;margin-top:12px;border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+  .chips span.on{border-color:var(--azul);color:#fff;background:#11214a}
+  .mesas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;text-align:left}
+  .mesas div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+  .mesas small{display:block;font-size:12px;margin-top:2px;color:var(--verde)}
+  .mesas .br{opacity:.5} .mesas .br small{color:var(--sub)}
+  .passo{display:flex;gap:14px;text-align:left;align-items:flex-start;margin-top:18px}
+  .passo b.n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);color:#fff;font-family:"Bebas Neue",Impact;font-size:28px;display:grid;place-items:center}
+  .passo h3{font-family:"Bebas Neue",Impact;font-weight:400;font-size:26px}
+  .passo p{margin-top:2px;font-size:15px}
+  .bonus{background:var(--card);border:1px dashed #3a5ea8;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+  .bonus small{color:var(--amar);font-weight:800;letter-spacing:1px;font-size:12px}
+  .bonus h3{font-family:"Bebas Neue",Impact;font-weight:400;font-size:26px;margin-top:2px}
+  .bonus p{margin-top:4px;font-size:15px}
+  .bonus .inc{display:inline-block;margin-top:8px;color:var(--verde);font-weight:800;font-size:14px}
+  .preco{background:linear-gradient(180deg,#0f1a33,#0b1120);border:1px solid #284b94;border-radius:20px;padding:24px 18px;margin-top:22px}
+  .preco ul{list-style:none;padding:0;text-align:left;display:grid;gap:9px;margin-top:14px}
+  .preco li{padding-left:26px;position:relative;font-size:15px;color:var(--txt)}
+  .preco li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:900}
+  .valor{font-family:"Bebas Neue",Impact;font-size:72px;line-height:1;margin-top:18px}
+  .valor small{font-size:22px;color:var(--sub);display:block;font-family:Poppins;font-weight:600;margin-top:4px}
+  .btn{display:block;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:18px;border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 8px 26px rgba(34,197,94,.4);text-transform:uppercase}
+  .btn:focus-visible{outline:3px solid var(--azul2);outline-offset:3px}
+  .garantia{display:flex;gap:14px;align-items:center;text-align:left;margin-top:22px}
+  .garantia b.s{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid var(--amar);display:grid;place-items:center;font-family:"Bebas Neue",Impact;font-size:26px;color:var(--amar);line-height:.9;text-align:center}
+  .faq{text-align:left;display:grid;gap:10px;margin-top:18px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .faq summary{font-weight:700;font-size:15px;cursor:pointer}
   .faq p{font-size:14.5px;margin-top:8px}
+  footer{padding:26px 20px 40px;text-align:center;color:var(--sub);font-size:12.5px}
 </style>
 </head>
 <body>
-<main>
-  <div class="logo">WCS <span>CENA SOB MEDIDA</span></div>
-  <h1>NÃO TEM TEMPO DE <span>MONTAR A CENA?</span></h1>
-  <p>Você me diz a <b>mesa</b>, o que entra em <b>cada canal</b> e o <b>estilo</b>. Eu monto a cena pra você, com o método que eu uso na mixagem ao vivo, e te entrego pronta pra importar.</p>
-  <span class="selo">3 CENAS NO PACOTE</span>
 
-  <div class="leva">
-    <h3>O que vem em cada cena</h3>
-    <ul>
-      <li>Canais nomeados na ordem da sua banda<span>do jeito que você me passar</span></li>
-      <li>Ganho de partida pra cada microfone<span>você só confere na passagem</span></li>
-      <li>+48V só onde precisa<span>condensador e direct box ativo</span></li>
-      <li>Pré-equalização pelo Guia da Equalização<span>filtro, corte e reforço no lugar certo pra cada fonte</span></li>
-      <li>Retornos já endereçados<span>cada músico no AUX dele</span></li>
-      <li>Reverb e delay configurados pro estilo</li>
-    </ul>
+<section>
+  <div class="w">
+    <h1 class="t"><span class="az">CHEGA</span> DE MONTAR A CENA <span class="hl">DO ZERO</span> TODO CULTO.</h1>
+    <p>Você me diz a <b>mesa</b>, o que entra em <b>cada canal</b> e o <b>estilo</b>. Eu monto a cena sob medida pra sua banda e te entrego <span class="u">pronta pra importar</span>.</p>
+    <img class="shot" src="img/ui24r-mixer.jpg" alt="Tela real da Soundcraft Ui24R com os canais nomeados: bumbo, caixa, esteira, chimbal, tom, surdo, overs, baixo e guitarras" width="860" height="440">
+    <div class="leg">Tela real da Ui24R: cena montada com os canais nomeados na ordem da banda.</div>
+    <p>Você só importa, confere na passagem e toca o culto. <b>Sem perder o ensaio nomeando canal por canal.</b></p>
+    <span class="pill">→ 3 CENAS NO PACOTE · VEJA ABAIXO</span>
   </div>
+</section>
 
-  <div class="leva">
-    <h3>E junto, o passo a passo</h3>
-    <ul>
-      <li>Como importar a cena na sua mesa<span>tela por tela</span></li>
-      <li>Como fazer as variações<span>culto, ensaio, pregação, evento</span></li>
-      <li>O que ajustar no ouvido na passagem de som</li>
-    </ul>
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2">VOCÊ <span class="hl">NÃO PRECISA MAIS</span> CAÇAR FREQUÊNCIA NO YOUTUBE NEM MONTAR TUDO NA PRESSA.</h2>
+    <p>Tá tudo na cena. <span class="u">Abriu, importou, passou o som.</span></p>
+    <h2 class="t t2" style="margin-top:30px">NA PRÁTICA, A SUA CENA <span class="az">CHEGA ASSIM:</span></h2>
+    <div class="cards">
+      <div class="card"><h3>Canais nomeados e organizados</h3><p>Na ordem da sua banda, com cor por família: bateria, percussão, harmonia e vozes.</p><img src="img/x32-mixer.jpg" alt="Tela real do X32-Edit com uma cena de pagode: kick, caixa, surdo, repique, rebolo, pandeiro, conga, baixo, cavaco, vozes" width="1215" height="700" loading="lazy"><div class="leg">Tela real do X32-Edit: cena de pagode com surdo, repique, rebolo, pandeiro e cavaco.</div></div>
+      <div class="card"><h3>Pré-equalização pelo meu guia</h3><p>Filtro, corte e reforço no lugar certo pra cada fonte, seguindo o Guia da Equalização. Você só ajusta no ouvido.</p><img src="img/x32-eq.jpg" alt="Curva de equalização real de um canal no X32-Edit" width="700" height="190" loading="lazy"></div>
+      <div class="card"><h3>Retornos já endereçados</h3><p>Cada músico no AUX dele: o fone do baixista, o retorno da bateria, a voz principal.</p><img src="img/ui24r-retorno.jpg" alt="Tela real da Ui24R mostrando o AUX do baixista com os envios dos canais" width="860" height="440" loading="lazy"></div>
+      <div class="card"><h3>Ganho, +48V e efeitos</h3><p>Ganho de partida por microfone, +48V só no condensador e direct box ativo, reverb e delay configurados pro estilo.</p></div>
+    </div>
   </div>
+</section>
 
-  <h2>Mesas atendidas</h2>
-  <div class="mesas">
-    <div class="ok">Soundcraft Ui24R · Ui16 · Ui12<small>disponível</small></div>
-    <div class="ok">Behringer XR18 · XR16 · XR12<small>disponível</small></div>
-    <div class="ok">Midas MR18 · MR12<small>disponível</small></div>
-    <div class="ok">Behringer X32 · Midas M32<small>disponível</small></div>
-    <div class="breve">Behringer Wing<small>em breve</small></div>
-    <div class="breve">Duonn Axios<small>em breve</small></div>
-    <div class="breve">Yamaha TF · DM3<small>em breve</small></div>
-    <div class="breve">Allen &amp; Heath SQ · Qu · CQ<small>em breve</small></div>
+<section>
+  <div class="w">
+    <h2 class="t t2">MONTADA PRO <span class="hl">SEU ESTILO</span></h2>
+    <p>Cada estilo pede um som: o grave do pagode não é o do worship.</p>
+    <div class="chips">
+      <span class="on">Worship</span><span class="on">Louvor congregacional</span><span class="on">Pentecostal</span><span class="on">Pagode / samba</span>
+      <span class="on">Sertanejo</span><span class="on">Pop / banda</span><span class="on">Acústico</span><span class="on">Palestra / pregação</span>
+    </div>
+    <h2 class="t t2" style="margin-top:34px">MESAS <span class="az">ATENDIDAS</span></h2>
+    <div class="mesas">
+      <div>Soundcraft Ui24R · Ui16 · Ui12<small>disponível</small></div>
+      <div>Behringer XR18 · XR16 · XR12<small>disponível</small></div>
+      <div>Midas MR18 · MR12<small>disponível</small></div>
+      <div>Behringer X32 · Midas M32<small>disponível</small></div>
+      <div class="br">Behringer Wing<small>em breve</small></div>
+      <div class="br">Duonn Axios<small>em breve</small></div>
+      <div class="br">Yamaha TF · DM3<small>em breve</small></div>
+      <div class="br">Allen &amp; Heath SQ · Qu<small>em breve</small></div>
+    </div>
   </div>
+</section>
 
-  <h2>Como funciona</h2>
-  <ol>
-    <li><b>Você garante o pacote</b> de 3 cenas.</li>
-    <li><b>Preenche o pedido:</b> escolhe a mesa, aparece a lista dos canais dela, você escreve o que entra em cada um e o estilo.</li>
-    <li><b>Eu monto</b> e te mando no WhatsApp a cena e o passo a passo.</li>
-  </ol>
-
-  <div class="leva" id="oferta">
-    <h3>Pacote Cena Sob Medida</h3>
-    <ul>
-      <li>3 cenas montadas pra sua mesa</li>
-      <li>Passo a passo pra importar e fazer as variações</li>
-      <li>Uma revisão por cena, se algo não bater com a sua banda</li>
-    </ul>
-    <div class="valor"><strong>R$ 97</strong><span>pagamento único, até 3 cenas</span></div>
-    <a class="btn verm" id="comprar" href="#oferta">QUERO MINHAS CENAS</a>
-    <p class="uso" style="margin-top:10px">Compra segura pela Hotmart, com garantia de 7 dias.</p>
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2">COMO <span class="az">FUNCIONA</span></h2>
+    <div class="passo"><b class="n">1</b><div><h3>Garante o pacote</h3><p>3 cenas, pagamento único.</p></div></div>
+    <div class="passo"><b class="n">2</b><div><h3>Escolhe a mesa e preenche os canais</h3><p>Escolheu a mesa, abre a lista dos canais dela. Você escreve o que entra em cada um, o microfone e quem ouve cada retorno.</p></div></div>
+    <div class="passo"><b class="n">3</b><div><h3>Recebe a cena pronta</h3><p>Com o passo a passo pra importar na sua mesa. No seu WhatsApp.</p></div></div>
   </div>
+</section>
 
-  <h2>Perguntas</h2>
-  <div class="faq">
-    <details><summary>A cena já deixa o som perfeito?</summary><p>Ela é um ponto de partida pronto e organizado. O ajuste final é no ouvido, na passagem de som, e o passo a passo te mostra o que olhar.</p></details>
-    <details><summary>Em quanto tempo eu recebo?</summary><p id="prazo">Até 48 horas úteis depois de você mandar o pedido de cada cena.</p></details>
-    <details><summary>Preciso estar com a mesa ligada?</summary><p>Não pra eu montar. Você só precisa da mesa na hora de importar a cena.</p></details>
-    <details><summary>Minha mesa não está na lista.</summary><p>Por enquanto atendo as famílias Ui, XR/MR e X32/M32. As outras estão chegando.</p></details>
+<section>
+  <div class="w">
+    <h2 class="t t2">PRA <span class="hl">QUEM É</span></h2>
+    <div class="cards">
+      <div class="card"><h3>Voluntário de igreja</h3><p>Que chega em cima da hora, não tem tempo de passar o som e quer o culto soando organizado.</p></div>
+      <div class="card"><h3>Técnico que pega banda nova</h3><p>Evento, show ou igreja diferente: começa com a cena pronta em vez de começar do zero.</p></div>
+      <div class="card"><h3>Quem trocou de mesa</h3><p>Comprou uma Ui, uma XR ou uma X32 e ainda está se achando nas telas.</p></div>
+    </div>
   </div>
-  <p class="nota">Weslei Cunha · técnico de áudio · Método FMA · <b>@wesleicunha1</b></p>
-</main>
+</section>
+
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2">JUNTO COM AS CENAS <span class="az">VOCÊ LEVA</span></h2>
+    <div class="bonus"><small>BÔNUS 1</small><h3>Passo a passo pra importar</h3><p>Tela por tela, na sua mesa: onde clicar pra carregar a cena sem estragar nada.</p><span class="inc">INCLUSO</span></div>
+    <div class="bonus"><small>BÔNUS 2</small><h3>Variações da cena</h3><p>Culto, ensaio, pregação e evento: como salvar e trocar sem refazer tudo.</p><span class="inc">INCLUSO</span></div>
+    <div class="bonus"><small>BÔNUS 3</small><h3>Checklist da passagem de som</h3><p>O que conferir no ouvido em 10 minutos depois de importar a cena.</p><span class="inc">INCLUSO</span></div>
+
+    <div class="preco" id="oferta">
+      <h2 class="t t2">PACOTE <span class="az">CENA SOB MEDIDA</span></h2>
+      <ul>
+        <li>3 cenas montadas pra sua mesa e pro seu estilo</li>
+        <li>Canais nomeados, ganho, +48V, pré-EQ, retornos e efeitos</li>
+        <li>Passo a passo pra importar e fazer as variações</li>
+        <li>Checklist da passagem de som</li>
+      </ul>
+      <div class="valor">R$ 97<small>pagamento único · até 3 cenas</small></div>
+      <a class="btn" id="comprar" href="#oferta">QUERO MINHAS CENAS</a>
+      <div class="garantia"><b class="s">7<br>DIAS</b><p style="margin:0">Invista sem medo. Você tem <b>7 dias de garantia</b> pela Hotmart. Se não for pra você, pede o reembolso e recebe tudo de volta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="t t2">PERGUNTAS</h2>
+    <div class="faq">
+      <details><summary>A cena já deixa o som perfeito?</summary><p>Ela é um ponto de partida pronto e organizado. O ajuste final é no ouvido, na passagem de som, e o checklist te mostra o que olhar.</p></details>
+      <details><summary>Em quanto tempo eu recebo?</summary><p>Até 48 horas úteis depois de você mandar o pedido de cada cena.</p></details>
+      <details><summary>Preciso estar com a mesa ligada?</summary><p>Não pra eu montar. Você só precisa da mesa na hora de importar.</p></details>
+      <details><summary>Posso pedir as 3 cenas de estilos diferentes?</summary><p>Pode. Por exemplo: culto de domingo, culto de jovens e um evento.</p></details>
+      <details><summary>Minha mesa não está na lista.</summary><p>Por enquanto atendo as famílias Ui, XR/MR e X32/M32. As outras estão chegando.</p></details>
+    </div>
+    <a class="btn" href="#oferta">QUERO MINHAS CENAS</a>
+  </div>
+</section>
+
+<footer>Weslei Cunha · técnico de áudio · Método FMA · @wesleicunha1<br>Telas reais dos editores das mesas. Soundcraft, Behringer e Midas são marcas dos seus donos.</footer>
+
 <script>
 const CHECKOUT = ''; // link da Hotmart quando o produto for criado
-const b=document.getElementById('comprar');
-if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
-else b.addEventListener('click',e=>{e.preventDefault(); alert('As vagas abrem em instantes. Volta daqui a pouco!');});
+document.querySelectorAll('a.btn').forEach(b=>{
+  if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
+  else if(b.id==='comprar') b.addEventListener('click',e=>{e.preventDefault(); alert('As vagas abrem em instantes. Volta daqui a pouco!');});
+});
 </script>
 </body>
 </html>
