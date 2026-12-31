@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido da sua cena · Weslei Cunha</title>
+<style>
+  :root{--bg:#0a0a0c;--card:#15161a;--line:#26272d;--txt:#f2f3f5;--sub:#9a9ca5;--azul:#2f7bff;--azul2:#5d9bff;--verde:#25d3a0;--amar:#ffc233;
+    --fonte:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:var(--fonte);-webkit-font-smoothing:antialiased}
+  main{max-width:460px;margin:0 auto;padding:28px 20px 48px;text-align:center}
+  .logo{font-weight:900;font-style:italic;font-size:20px}
+  .logo span{font-style:normal;font-weight:600;font-size:11px;letter-spacing:3px;color:var(--sub);margin-left:6px}
+  h1{font-size:30px;font-weight:900;font-style:italic;margin:16px 0 10px;line-height:1.1;text-wrap:balance}
+  h1 span{color:var(--azul)}
+  h2{font-size:18px;font-weight:900;margin:26px 0 10px;text-align:left}
+  p{color:var(--sub);font-size:16px;line-height:1.5}
+  p b{color:var(--txt)}
+  .selo{display:inline-block;background:var(--verde);color:#04130e;font-weight:900;font-size:13px;letter-spacing:1px;border-radius:6px;padding:6px 10px;margin-top:18px}
+  form{display:grid;gap:12px;margin-top:22px;text-align:left}
+  label{font-size:14px;font-weight:700;display:grid;gap:6px}
+  input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:17px;padding:14px;width:100%}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
+  .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;text-align:center;text-decoration:none;cursor:pointer}
+  .btn small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:3px}
+  .btn.sec{background:var(--card);border:1px solid var(--line);margin-top:10px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  #msg{min-height:22px;font-size:14px;color:var(--amar);text-align:center}
+  .uso{font-size:12px;line-height:1.45;text-align:center}
+  ol{text-align:left;color:var(--sub);font-size:15px;line-height:1.5;padding-left:20px;display:grid;gap:8px}
+  ol b{color:var(--txt)}
+  pre{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.45;color:#d7d9df;white-space:pre-wrap;max-height:320px;overflow:auto;margin-top:12px}
+  .nota{font-size:13px;margin-top:16px}
+  [hidden]{display:none!important}
+  .guia{margin-top:20px;background:linear-gradient(180deg,#1b1012,#15161a);border:1px solid #5a1a2a;border-radius:16px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center}
+  .guia img{width:96px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);flex:none}
+  .guia h3{font-size:17px;font-weight:900;line-height:1.2}
+  .guia p{font-size:14px;margin-top:6px;line-height:1.4}
+  .guia .preco{color:var(--txt);font-weight:800;font-size:15px;margin-top:8px}
+  .leva{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+  .leva h3{font-size:16px;font-weight:900}
+  .leva ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:11px}
+  .leva li{position:relative;padding-left:28px;font-size:15px;line-height:1.35}
+  .leva li::before{content:"✓";position:absolute;left:0;top:0;color:var(--verde);font-weight:900;font-size:17px}
+  .leva li span{display:block;color:var(--sub);font-size:13.5px}
+  .valor{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;display:grid;gap:2px}
+  .valor s{color:var(--sub);font-size:14px}
+  .valor strong{font-size:27px;font-weight:900;line-height:1.15}
+  .valor span{font-size:15px}
+  .valor em{font-style:normal;color:var(--amar);font-weight:800;font-size:13.5px;margin-top:4px}
+  .btn.verm{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:18px}
+  .btn.so{background:transparent;border:1.5px solid var(--azul2);color:var(--txt);margin-top:12px;font-size:16px}
+  .link-guia{display:block;margin-top:14px;font-size:14px;color:var(--sub);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .link-guia b{color:#ff6b8b}
+
+  .app-ok{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+  .app-ok ul{padding-left:4px;margin:0}
+  .app-ok li{color:var(--sub);font-size:15px;line-height:1.45;margin-left:18px}
+  .app-ok li b{color:var(--txt)}
+  .btn.abrir{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:20px;font-size:18px}
+
+  .canais{display:grid;gap:8px;margin-top:4px}
+  .ch{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center}
+  .ch b{font-size:14px;color:var(--azul2);text-align:center}
+  .ch input{padding:10px;font-size:15px;border-radius:10px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+  .bloco h3{font-size:16px;font-weight:900}
+  .bloco p{font-size:13.5px}
+  .passos{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .passos span{width:34px;height:6px;border-radius:3px;background:var(--line)}
+  .passos span.on{background:var(--azul)}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">WCS <span>CENA SOB MEDIDA</span></div>
+  <section id="passo1">
+    <h1>MONTA COMIGO <span>A SUA CENA</span></h1>
+    <p>Seu pacote tem <b>3 cenas</b>. Mande uma de cada vez: escolha a mesa, preencha o que entra em cada canal e o estilo. Eu monto e te mando com o passo a passo pra importar.</p>
+    <div class="passos" aria-hidden="true"><span id="d1"></span><span id="d2"></span><span id="d3"></span></div>
+    <form id="form">
+      <label>Esta é a cena
+        <select id="num" required><option value="1">Cena 1 de 3</option><option value="2">Cena 2 de 3</option><option value="3">Cena 3 de 3</option></select></label>
+      <label>Seu nome<input id="nome" autocomplete="name" required maxlength="80"></label>
+      <label>E-mail da compra<input id="email" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
+      <label>WhatsApp com DDD<input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" required maxlength="20"></label>
+      <label>Qual é a sua mesa?
+        <select id="mesa" required>
+          <option value="">Escolha a mesa</option>
+          <optgroup label="Soundcraft Ui">
+            <option value="ui24r">Ui24R</option><option value="ui16">Ui16</option><option value="ui12">Ui12</option></optgroup>
+          <optgroup label="Behringer / Midas XR e MR">
+            <option value="xr18">XR18</option><option value="xr16">XR16</option><option value="xr12">XR12</option>
+            <option value="mr18">Midas MR18</option><option value="mr12">Midas MR12</option></optgroup>
+          <optgroup label="Behringer X32 / Midas M32">
+            <option value="x32">X32 (Full, Compact, Producer ou Rack)</option><option value="m32">Midas M32 / M32R</option></optgroup>
+        </select></label>
+      <div id="area-canais" class="bloco" hidden>
+        <h3 id="tit-canais">Canais</h3>
+        <p>Escreva o que entra em cada canal e o microfone. Deixe em branco o canal que você não usa.</p>
+        <div class="canais" id="canais"></div>
+      </div>
+      <div id="area-aux" class="bloco" hidden>
+        <h3 id="tit-aux">Retornos (AUX)</h3>
+        <p>Quem ouve cada retorno? Ex.: baterista, vocal, fone do baixista. Em branco = não usa.</p>
+        <div class="canais" id="auxs"></div>
+      </div>
+      <label>Estilo musical
+        <select id="estilo" required>
+          <option value="">Escolha</option>
+          <option value="worship">Worship</option><option value="congregacional">Louvor congregacional</option>
+          <option value="pentecostal">Pentecostal / avivamento</option><option value="pop">Pop / banda</option>
+          <option value="sertanejo">Sertanejo</option><option value="pagode">Pagode / samba</option>
+          <option value="acustico">Acústico / voz e violão</option><option value="palestra">Palestra / pregação</option>
+          <option value="outro">Outro (escreve abaixo)</option>
+        </select></label>
+      <label>Observações (efeitos que gosta, firmware da mesa, o que mais te incomoda no som)
+        <textarea id="obs" maxlength="600" rows="4"></textarea></label>
+      <button class="btn verm" id="enviar">Enviar esta cena</button>
+      <div id="msg" role="status"></div>
+      <p class="uso">Seus dados ficam só com o Weslei Cunha e servem pra montar e entregar as suas cenas.</p>
+    </form>
+  </section>
+  <section id="passo2" hidden>
+    <h1>CENA <span id="ok-num">1</span> RECEBIDA!</h1>
+    <p>Já vou montar. Ela chega no seu WhatsApp com o passo a passo pra importar na mesa e as variações. Se faltar alguma informação, eu te chamo por lá.</p>
+    <button class="btn verm" id="proxima">Mandar a próxima cena</button>
+    <p class="nota">Dúvida? Chama no Instagram <b>@wesleicunha1</b>.</p>
+  </section>
+</main>
+<script>
+const CONTATO_URL = 'https://domine-a-microfonia.lovable.app/api/public/contato-download';
+const MESAS = {
+  ui24r:{n:'Ui24R',ch:22,aux:10}, ui16:{n:'Ui16',ch:16,aux:6}, ui12:{n:'Ui12',ch:12,aux:4},
+  xr18:{n:'XR18',ch:18,aux:6}, xr16:{n:'XR16',ch:16,aux:4}, xr12:{n:'XR12',ch:12,aux:2},
+  mr18:{n:'MR18',ch:18,aux:6}, mr12:{n:'MR12',ch:12,aux:4},
+  x32:{n:'X32',ch:32,aux:16}, m32:{n:'M32',ch:32,aux:16}
+};
+const $ = id => document.getElementById(id);
+const esc = t => t.replace(/[|;]/g,'/');
+function montar(){
+  const m = MESAS[$('mesa').value];
+  $('area-canais').hidden = $('area-aux').hidden = !m;
+  if(!m) return;
+  $('tit-canais').textContent = m.n + ': ' + m.ch + ' canais';
+  $('tit-aux').textContent = 'Retornos: ' + m.aux + ' AUX';
+  let h=''; for(let i=1;i<=m.ch;i++) h+=`<div class="ch"><b>${i}</b><input class="fonte" maxlength="30" placeholder="${i==1?'Bumbo':i==2?'Caixa':'Ex.: Voz Ana'}" aria-label="Canal ${i}: o que entra"><input class="mic" maxlength="25" placeholder="${i==1?'Beta 52':i==2?'SM57':'Microfone'}" aria-label="Canal ${i}: microfone"></div>`;
+  $('canais').innerHTML = h;
+  let a=''; for(let i=1;i<=m.aux;i++) a+=`<div class="ch" style="grid-template-columns:34px 1fr"><b>${i}</b><input class="aux" maxlength="40" placeholder="${i==1?'Baterista':'Quem ouve'}" aria-label="AUX ${i}: quem ouve"></div>`;
+  $('auxs').innerHTML = a;
+}
+$('mesa').addEventListener('change', montar);
+function pontos(){ const f=+(localStorage.getItem('cena_feitas')||0); [1,2,3].forEach(i=>$('d'+i).className=i<=f?'on':''); if(f>=1&&f<3) $('num').value=String(f+1); }
+pontos();
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const msg=$('msg'), bt=$('enviar');
+  const canais=[...document.querySelectorAll('#canais .ch')].map((r,i)=>{const f=r.querySelector('.fonte').value.trim(), m=r.querySelector('.mic').value.trim(); return f||m ? (i+1)+' '+esc(f)+(m?' - '+esc(m):'') : null}).filter(Boolean);
+  if(!canais.length){ msg.textContent='Preencha pelo menos um canal.'; return; }
+  const auxs=[...document.querySelectorAll('#auxs .aux')].map((x,i)=>x.value.trim()?'AUX'+(i+1)+' '+esc(x.value.trim()):null).filter(Boolean);
+  const dados={ nome:$('nome').value.trim(), email:$('email').value.trim().toLowerCase(), whatsapp:$('whats').value.replace(/\D/g,''),
+    area:['CENA97',$('mesa').value,$('estilo').value,$('num').value].join('|').slice(0,60),
+    dor:canais.join('; '), habilidade:(auxs.join('; ')+(($('obs').value.trim())?' || OBS: '+$('obs').value.trim():'')) };
+  if(dados.whatsapp.length<10||dados.whatsapp.length>13){ msg.textContent='Confere o WhatsApp: precisa do DDD.'; return; }
+  bt.disabled=true; msg.textContent='Enviando…';
+  try{
+    const r=await fetch(CONTATO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+    if(!r.ok) throw new Error(r.status);
+    const n=+$('num').value; localStorage.setItem('cena_feitas', Math.max(n, +(localStorage.getItem('cena_feitas')||0)));
+    $('ok-num').textContent=n; $('proxima').hidden = n>=3;
+    $('passo1').hidden=true; $('passo2').hidden=false; window.scrollTo(0,0);
+  }catch(e){ msg.textContent='Não consegui enviar agora. Confere a internet e tenta de novo.'; }
+  bt.disabled=false;
+});
+$('proxima').addEventListener('click',()=>{ ['estilo','obs'].forEach(i=>$(i).value=''); montar(); pontos(); $('passo2').hidden=true; $('passo1').hidden=false; window.scrollTo(0,0); });
+</script>
+</body>
+</html>

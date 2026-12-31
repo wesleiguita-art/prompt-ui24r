@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cena sob medida pra sua mesa · Weslei Cunha</title>
+<style>
+  :root{--bg:#0a0a0c;--card:#15161a;--line:#26272d;--txt:#f2f3f5;--sub:#9a9ca5;--azul:#2f7bff;--azul2:#5d9bff;--verde:#25d3a0;--amar:#ffc233;
+    --fonte:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:var(--fonte);-webkit-font-smoothing:antialiased}
+  main{max-width:460px;margin:0 auto;padding:28px 20px 48px;text-align:center}
+  .logo{font-weight:900;font-style:italic;font-size:20px}
+  .logo span{font-style:normal;font-weight:600;font-size:11px;letter-spacing:3px;color:var(--sub);margin-left:6px}
+  h1{font-size:30px;font-weight:900;font-style:italic;margin:16px 0 10px;line-height:1.1;text-wrap:balance}
+  h1 span{color:var(--azul)}
+  h2{font-size:18px;font-weight:900;margin:26px 0 10px;text-align:left}
+  p{color:var(--sub);font-size:16px;line-height:1.5}
+  p b{color:var(--txt)}
+  .selo{display:inline-block;background:var(--verde);color:#04130e;font-weight:900;font-size:13px;letter-spacing:1px;border-radius:6px;padding:6px 10px;margin-top:18px}
+  form{display:grid;gap:12px;margin-top:22px;text-align:left}
+  label{font-size:14px;font-weight:700;display:grid;gap:6px}
+  input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:17px;padding:14px;width:100%}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
+  .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;text-align:center;text-decoration:none;cursor:pointer}
+  .btn small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:3px}
+  .btn.sec{background:var(--card);border:1px solid var(--line);margin-top:10px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  #msg{min-height:22px;font-size:14px;color:var(--amar);text-align:center}
+  .uso{font-size:12px;line-height:1.45;text-align:center}
+  ol{text-align:left;color:var(--sub);font-size:15px;line-height:1.5;padding-left:20px;display:grid;gap:8px}
+  ol b{color:var(--txt)}
+  pre{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.45;color:#d7d9df;white-space:pre-wrap;max-height:320px;overflow:auto;margin-top:12px}
+  .nota{font-size:13px;margin-top:16px}
+  [hidden]{display:none!important}
+  .guia{margin-top:20px;background:linear-gradient(180deg,#1b1012,#15161a);border:1px solid #5a1a2a;border-radius:16px;padding:16px;text-align:left;display:flex;gap:14px;align-items:center}
+  .guia img{width:96px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);flex:none}
+  .guia h3{font-size:17px;font-weight:900;line-height:1.2}
+  .guia p{font-size:14px;margin-top:6px;line-height:1.4}
+  .guia .preco{color:var(--txt);font-weight:800;font-size:15px;margin-top:8px}
+  .leva{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+  .leva h3{font-size:16px;font-weight:900}
+  .leva ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:11px}
+  .leva li{position:relative;padding-left:28px;font-size:15px;line-height:1.35}
+  .leva li::before{content:"✓";position:absolute;left:0;top:0;color:var(--verde);font-weight:900;font-size:17px}
+  .leva li span{display:block;color:var(--sub);font-size:13.5px}
+  .valor{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center;display:grid;gap:2px}
+  .valor s{color:var(--sub);font-size:14px}
+  .valor strong{font-size:27px;font-weight:900;line-height:1.15}
+  .valor span{font-size:15px}
+  .valor em{font-style:normal;color:var(--amar);font-weight:800;font-size:13.5px;margin-top:4px}
+  .btn.verm{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:18px}
+  .btn.so{background:transparent;border:1.5px solid var(--azul2);color:var(--txt);margin-top:12px;font-size:16px}
+  .link-guia{display:block;margin-top:14px;font-size:14px;color:var(--sub);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .link-guia b{color:#ff6b8b}
+
+  .app-ok{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+  .app-ok ul{padding-left:4px;margin:0}
+  .app-ok li{color:var(--sub);font-size:15px;line-height:1.45;margin-left:18px}
+  .app-ok li b{color:var(--txt)}
+  .btn.abrir{background:#128a43;box-shadow:0 6px 22px rgba(24,200,100,.35);margin-top:20px;font-size:18px}
+
+  .canais{display:grid;gap:8px;margin-top:4px}
+  .ch{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center}
+  .ch b{font-size:14px;color:var(--azul2);text-align:center}
+  .ch input{padding:10px;font-size:15px;border-radius:10px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+  .bloco h3{font-size:16px;font-weight:900}
+  .bloco p{font-size:13.5px}
+  .passos{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .passos span{width:34px;height:6px;border-radius:3px;background:var(--line)}
+  .passos span.on{background:var(--azul)}
+
+  .mesas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
+  .mesas div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+  .mesas div small{display:block;color:var(--sub);font-weight:600;font-size:12px;margin-top:2px}
+  .mesas .ok{border-color:#1d6b4f}
+  .mesas .ok small{color:var(--verde)}
+  .breve{opacity:.55}
+  .faq{text-align:left;display:grid;gap:10px;margin-top:10px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .faq summary{font-weight:800;font-size:15px;cursor:pointer}
+  .faq p{font-size:14.5px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">WCS <span>CENA SOB MEDIDA</span></div>
+  <h1>NÃO TEM TEMPO DE <span>MONTAR A CENA?</span></h1>
+  <p>Você me diz a <b>mesa</b>, o que entra em <b>cada canal</b> e o <b>estilo</b>. Eu monto a cena pra você, com o método que eu uso na mixagem ao vivo, e te entrego pronta pra importar.</p>
+  <span class="selo">3 CENAS NO PACOTE</span>
+
+  <div class="leva">
+    <h3>O que vem em cada cena</h3>
+    <ul>
+      <li>Canais nomeados na ordem da sua banda<span>do jeito que você me passar</span></li>
+      <li>Ganho de partida pra cada microfone<span>você só confere na passagem</span></li>
+      <li>+48V só onde precisa<span>condensador e direct box ativo</span></li>
+      <li>Pré-equalização pelo Guia da Equalização<span>filtro, corte e reforço no lugar certo pra cada fonte</span></li>
+      <li>Retornos já endereçados<span>cada músico no AUX dele</span></li>
+      <li>Reverb e delay configurados pro estilo</li>
+    </ul>
+  </div>
+
+  <div class="leva">
+    <h3>E junto, o passo a passo</h3>
+    <ul>
+      <li>Como importar a cena na sua mesa<span>tela por tela</span></li>
+      <li>Como fazer as variações<span>culto, ensaio, pregação, evento</span></li>
+      <li>O que ajustar no ouvido na passagem de som</li>
+    </ul>
+  </div>
+
+  <h2>Mesas atendidas</h2>
+  <div class="mesas">
+    <div class="ok">Soundcraft Ui24R · Ui16 · Ui12<small>disponível</small></div>
+    <div class="ok">Behringer XR18 · XR16 · XR12<small>disponível</small></div>
+    <div class="ok">Midas MR18 · MR12<small>disponível</small></div>
+    <div class="ok">Behringer X32 · Midas M32<small>disponível</small></div>
+    <div class="breve">Behringer Wing<small>em breve</small></div>
+    <div class="breve">Duonn Axios<small>em breve</small></div>
+    <div class="breve">Yamaha TF · DM3<small>em breve</small></div>
+    <div class="breve">Allen &amp; Heath SQ · Qu · CQ<small>em breve</small></div>
+  </div>
+
+  <h2>Como funciona</h2>
+  <ol>
+    <li><b>Você garante o pacote</b> de 3 cenas.</li>
+    <li><b>Preenche o pedido:</b> escolhe a mesa, aparece a lista dos canais dela, você escreve o que entra em cada um e o estilo.</li>
+    <li><b>Eu monto</b> e te mando no WhatsApp a cena e o passo a passo.</li>
+  </ol>
+
+  <div class="leva" id="oferta">
+    <h3>Pacote Cena Sob Medida</h3>
+    <ul>
+      <li>3 cenas montadas pra sua mesa</li>
+      <li>Passo a passo pra importar e fazer as variações</li>
+      <li>Uma revisão por cena, se algo não bater com a sua banda</li>
+    </ul>
+    <div class="valor"><strong>R$ 97</strong><span>pagamento único, até 3 cenas</span></div>
+    <a class="btn verm" id="comprar" href="#oferta">QUERO MINHAS CENAS</a>
+    <p class="uso" style="margin-top:10px">Compra segura pela Hotmart, com garantia de 7 dias.</p>
+  </div>
+
+  <h2>Perguntas</h2>
+  <div class="faq">
+    <details><summary>A cena já deixa o som perfeito?</summary><p>Ela é um ponto de partida pronto e organizado. O ajuste final é no ouvido, na passagem de som, e o passo a passo te mostra o que olhar.</p></details>
+    <details><summary>Em quanto tempo eu recebo?</summary><p id="prazo">Até 48 horas úteis depois de você mandar o pedido de cada cena.</p></details>
+    <details><summary>Preciso estar com a mesa ligada?</summary><p>Não pra eu montar. Você só precisa da mesa na hora de importar a cena.</p></details>
+    <details><summary>Minha mesa não está na lista.</summary><p>Por enquanto atendo as famílias Ui, XR/MR e X32/M32. As outras estão chegando.</p></details>
+  </div>
+  <p class="nota">Weslei Cunha · técnico de áudio · Método FMA · <b>@wesleicunha1</b></p>
+</main>
+<script>
+const CHECKOUT = ''; // link da Hotmart quando o produto for criado
+const b=document.getElementById('comprar');
+if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
+else b.addEventListener('click',e=>{e.preventDefault(); alert('As vagas abrem em instantes. Volta daqui a pouco!');});
+</script>
+</body>
+</html>
