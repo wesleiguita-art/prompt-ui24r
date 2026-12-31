@@ -21,8 +21,8 @@
   .selo{display:inline-block;background:var(--verde);color:#04130e;font-weight:900;font-size:13px;letter-spacing:1px;border-radius:6px;padding:6px 10px;margin-top:18px}
   form{display:grid;gap:12px;margin-top:22px;text-align:left}
   label{font-size:14px;font-weight:700;display:grid;gap:6px}
-  input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:17px;padding:14px;width:100%}
-  input:focus-visible,select:focus-visible,.btn:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
+  input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:17px;padding:14px;width:100%}
+  input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
   .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--azul);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;text-align:center;text-decoration:none;cursor:pointer}
   .btn small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:3px}
   .btn.sec{background:var(--card);border:1px solid var(--line);margin-top:10px}
@@ -91,17 +91,10 @@
           <option value="outra">Outra área</option>
         </select>
       </label>
-      <label>Qual a sua maior dor no som hoje?
-        <select id="dif" required>
-          <option value="">Escolha uma opção</option>
-          <option value="microfonia">Ganho e microfonia</option>
-          <option value="EQ-embolado">Equalização (som embolado, sem definição)</option>
-          <option value="vozes">Deixar as vozes na frente</option>
-          <option value="retorno">Retorno dos músicos</option>
-          <option value="mesa-digital">Mexer na mesa digital</option>
-          <option value="PA">Alinhamento do PA (caixas e sub)</option>
-          <option value="outra">Outra</option>
-        </select></label>
+      <label>Qual a sua maior dor ou dificuldade no som hoje?
+        <textarea id="dor" required maxlength="500" rows="3" placeholder="Conta com as suas palavras"></textarea></label>
+      <label>Que habilidade você quer dominar?
+        <textarea id="habilidade" required maxlength="500" rows="3" placeholder="Ex.: equalizar a voz, acabar com a microfonia, mixar a banda toda"></textarea></label>
       <label>Pra resolver isso de vez, quanto você pagaria?
         <select id="preco" required>
           <option value="">Escolha uma opção</option>
@@ -154,7 +147,7 @@ try{ if (localStorage.getItem('guia_app_ok') === 'sim') libera(); }catch(e){}
 $('form').addEventListener('submit', async ev => {
   ev.preventDefault();
   const msg = $('msg'), bt = $('enviar');
-  const dados = { nome:$('nome').value.trim(), email:$('email').value.trim().toLowerCase(), whatsapp:$('whats').value.replace(/\D/g,''), area:[ORIGEM, $('area').value, $('dif').value, $('preco').value, $('formato').value].join('|').slice(0,60) };
+  const dados = { nome:$('nome').value.trim(), email:$('email').value.trim().toLowerCase(), whatsapp:$('whats').value.replace(/\D/g,''), area:[ORIGEM, $('area').value, 'aberta', $('preco').value, $('formato').value].join('|').slice(0,60), dor:$('dor').value.trim(), habilidade:$('habilidade').value.trim() };
   if (dados.whatsapp.length < 10 || dados.whatsapp.length > 13){ msg.textContent = 'Confere o WhatsApp: precisa do DDD.'; return; }
   bt.disabled = true; msg.textContent = 'Liberando…';
   try{
