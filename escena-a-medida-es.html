@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena a medida para tu consola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07080c;--bg2:#0d1220;--card:#121826;--line:#232c40;--txt:#f3f5f8;--sub:#a3abbb;--azul:#2f7bff;--azul2:#6aa2ff;--verde:#22c55e;--amar:#ffc233}
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  section{padding:44px 20px}
+  .w{max-width:520px;margin:0 auto;text-align:center}
+  .t{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.02;font-size:44px;text-wrap:balance}
+  .t2{font-size:36px}
+  .hl{background:var(--azul);color:#fff;padding:0 8px;border-radius:6px;display:inline-block}
+  .az{color:var(--azul2)} .vd{color:var(--verde)}
+  p{color:var(--sub);font-size:16px;line-height:1.55;margin-top:14px}
+  p b{color:var(--txt)}
+  .u{text-decoration:underline;text-decoration-color:var(--verde);text-underline-offset:4px;color:var(--txt);font-weight:600}
+  .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.6);margin-top:22px}
+  .leg{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .pill{display:inline-block;background:var(--verde);color:#04120a;font-weight:800;border-radius:8px;padding:9px 14px;margin-top:16px;font-size:15px}
+  .escuro{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .cards{display:grid;gap:14px;margin-top:22px;text-align:left}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.5px;color:var(--azul2)}
+  .card p{margin-top:6px;font-size:15px}
+  .card img{width:100%;height:auto;display:block;border-radius:10px;margin-top:12px;border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+  .chips span.on{border-color:var(--azul);color:#fff;background:#11214a}
+  .mesas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;text-align:left}
+  .mesas div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+  .mesas small{display:block;font-size:12px;margin-top:2px;color:var(--verde)}
+  .mesas .br{opacity:.5} .mesas .br small{color:var(--sub)}
+  .passo{display:flex;gap:14px;text-align:left;align-items:flex-start;margin-top:18px}
+  .passo b.n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);color:#fff;font-family:"Bebas Neue",Impact;font-size:28px;display:grid;place-items:center}
+  .passo h3{font-family:"Bebas Neue",Impact;font-weight:400;font-size:26px}
+  .passo p{margin-top:2px;font-size:15px}
+  .bonus{background:var(--card);border:1px dashed #3a5ea8;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+  .bonus small{color:var(--amar);font-weight:800;letter-spacing:1px;font-size:12px}
+  .bonus h3{font-family:"Bebas Neue",Impact;font-weight:400;font-size:26px;margin-top:2px}
+  .bonus p{margin-top:4px;font-size:15px}
+  .bonus .inc{display:inline-block;margin-top:8px;color:var(--verde);font-weight:800;font-size:14px}
+  .preco{background:linear-gradient(180deg,#0f1a33,#0b1120);border:1px solid #284b94;border-radius:20px;padding:24px 18px;margin-top:22px}
+  .preco ul{list-style:none;padding:0;text-align:left;display:grid;gap:9px;margin-top:14px}
+  .preco li{padding-left:26px;position:relative;font-size:15px;color:var(--txt)}
+  .preco li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:900}
+  .valor{font-family:"Bebas Neue",Impact;font-size:72px;line-height:1;margin-top:18px}
+  .valor small{font-size:22px;color:var(--sub);display:block;font-family:Poppins;font-weight:600;margin-top:4px}
+  .btn{display:block;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;font-size:18px;border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 8px 26px rgba(34,197,94,.4);text-transform:uppercase}
+  .btn:focus-visible{outline:3px solid var(--azul2);outline-offset:3px}
+  .garantia{display:flex;gap:14px;align-items:center;text-align:left;margin-top:22px}
+  .garantia b.s{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid var(--amar);display:grid;place-items:center;font-family:"Bebas Neue",Impact;font-size:26px;color:var(--amar);line-height:.9;text-align:center}
+  .faq{text-align:left;display:grid;gap:10px;margin-top:18px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .faq summary{font-weight:700;font-size:15px;cursor:pointer}
+  .faq p{font-size:14.5px;margin-top:8px}
+  .mesa-show{margin-top:22px;background:#05070c;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  .mesa-show .tela{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#000}
+  .mesa-show .tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+  .mesa-show .tela img.on{opacity:1}
+  .mesa-show .tela span{position:absolute;left:8px;top:8px;background:rgba(5,7,12,.85);border:1px solid var(--azul);color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:5px 9px;z-index:2}
+  .abas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .abas button{background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:9px 4px;cursor:pointer;line-height:1.2}
+  .abas button small{display:block;font-weight:600;font-size:10.5px;color:var(--sub)}
+  .abas button.on{border-color:var(--azul);background:#11214a}
+  .abas button:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
+  footer{padding:26px 20px 40px;text-align:center;color:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<section>
+  <div class="w">
+    <h1 class="t"><span class="az">BASTA</span> DE ARMAR LA ESCENA <span class="hl">DESDE CERO</span> EN CADA CULTO.</h1>
+    <p>Tú me dices la <b>consola</b>, qué entra en <b>cada canal</b> y el <b>estilo</b>. Yo armo la escena a medida para tu banda y te la entrego <span class="u">lista para importar</span>.</p>
+    <div class="mesa-show" aria-label="Pantallas reales de los editores de las consolas atendidas">
+      <div class="tela" id="tela">
+        <span id="tela-nome">Soundcraft Ui24R · Ui16 · Ui12</span>
+        <img class="on" src="img/ui24r-mixer.jpg" alt="Pantalla real de la Soundcraft Ui24R con los canales nombrados" width="860" height="440">
+        <img src="img/x32-mixer.jpg" alt="Pantalla real del X32-Edit con una escena armada" width="1214" height="700">
+        <img src="img/xr18-mixer.jpg" alt="Pantalla real de la Behringer XR18 abierta en Mixing Station" width="534" height="500">
+        <img src="img/wing-mixer.jpg" alt="Pantalla real del WING-Edit con los canales nombrados" width="1456" height="790">
+      </div>
+      <div class="abas" role="tablist">
+        <button class="on" data-i="0" data-n="Soundcraft Ui24R · Ui16 · Ui12">Ui24R<small>Ui16 · Ui12</small></button>
+        <button data-i="1" data-n="Behringer X32 · Midas M32">X32<small>M32</small></button>
+        <button data-i="2" data-n="Behringer XR18 · XR16 · XR12 · MR18 · MR12">XR18<small>XR · MR</small></button>
+        <button data-i="3" data-n="Behringer Wing · Compact · Rack">Wing<small>Compact · Rack</small></button>
+      </div>
+    </div>
+    <div class="leg">Pantallas reales de los editores. Toca tu consola.</div>
+    <p>Solo importas, revisas en la prueba de sonido y listo para el culto. <b>Sin perder el ensayo nombrando canal por canal.</b></p>
+    <span class="pill">→ 3 ESCENAS EN EL PAQUETE · MIRA ABAJO</span>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2"><span class="hl">YA NO NECESITAS</span> BUSCAR FRECUENCIAS EN YOUTUBE NI ARMAR TODO A LAS CARRERAS.</h2>
+    <p>Todo está en la escena. <span class="u">Abres, importas, pruebas el sonido.</span></p>
+    <h2 class="t t2" style="margin-top:30px">EN LA PRÁCTICA, TU ESCENA <span class="az">LLEGA ASÍ:</span></h2>
+    <div class="cards">
+      <div class="card"><h3>Canales nombrados y organizados</h3><p>En el orden de tu banda, con color por familia: batería, percusión, armonía y voces.</p><img src="img/x32-mixer.jpg" alt="Pantalla real del X32-Edit con los canales nombrados y con color por familia" width="1214" height="700" loading="lazy"><div class="leg">Pantalla real del X32-Edit: canales nombrados y con color por familia.</div></div>
+      <div class="card"><h3>Pre-ecualización con mi guía</h3><p>Filtro, corte y realce en el lugar correcto para cada fuente, siguiendo la Guía de Ecualización. Tú solo ajustas de oído.</p><img src="img/x32-eq.jpg" alt="Curva de ecualización real de un canal en el X32-Edit" width="700" height="190" loading="lazy"></div>
+      <div class="card"><h3>Monitores ya asignados</h3><p>Cada músico en su AUX: los audífonos del bajista, el monitor de la batería, la voz principal.</p><img src="img/ui24r-retorno.jpg" alt="Pantalla real de la Ui24R con el AUX del bajista y los envíos de los canales" width="860" height="440" loading="lazy"></div>
+      <div class="card"><h3>Ganancia, +48V y efectos</h3><p>Ganancia inicial por micrófono, +48V solo en el condensador y la caja directa activa, reverb y delay configurados para el estilo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="t t2">ARMADA PARA <span class="hl">TU ESTILO</span></h2>
+    <p>Cada estilo pide un sonido: el grave de una alabanza congregacional no es el del worship.</p>
+    <div class="chips">
+      <span class="on">Worship</span><span class="on">Alabanza congregacional</span><span class="on">Pentecostal</span><span class="on">Pop / banda</span>
+      <span class="on">Acústico</span><span class="on">Prédica / conferencia</span>
+    </div>
+    <h2 class="t t2" style="margin-top:34px">CONSOLAS <span class="az">ATENDIDAS</span></h2>
+    <div class="mesas">
+      <div>Soundcraft Ui24R · Ui16 · Ui12<small>disponible</small></div>
+      <div>Behringer XR18 · XR16 · XR12<small>disponible</small></div>
+      <div>Midas MR18 · MR12<small>disponible</small></div>
+      <div>Behringer X32 · Midas M32<small>disponible</small></div>
+      <div>Behringer Wing · Wing Compact · Rack<small>disponible</small></div>
+      <div class="br">Duonn Axios<small>próximamente</small></div>
+      <div class="br">Yamaha TF · DM3<small>próximamente</small></div>
+      <div class="br">Allen &amp; Heath SQ · Qu<small>próximamente</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2">CÓMO <span class="az">FUNCIONA</span></h2>
+    <div class="passo"><b class="n">1</b><div><h3>Asegura el paquete</h3><p>3 escenas, pago único.</p></div></div>
+    <div class="passo"><b class="n">2</b><div><h3>Eliges la consola y llenas los canales</h3><p>Al elegir la consola se abre la lista de sus canales. Escribes qué entra en cada uno, el micrófono y quién escucha cada monitor.</p></div></div>
+    <div class="passo"><b class="n">3</b><div><h3>Recibes la escena lista</h3><p>Con el paso a paso para importarla en tu consola. En tu WhatsApp.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="t t2">PARA <span class="hl">QUIÉN ES</span></h2>
+    <div class="cards">
+      <div class="card"><h3>Voluntario de iglesia</h3><p>Que llega con el tiempo justo, no alcanza a hacer la prueba de sonido y quiere que el culto suene ordenado.</p></div>
+      <div class="card"><h3>Sonidista que recibe una banda nueva</h3><p>Evento, concierto o iglesia distinta: empiezas con la escena lista en vez de empezar desde cero.</p></div>
+      <div class="card"><h3>Quien cambió de consola</h3><p>Compró una Ui, una XR, una X32 o una Wing y todavía se pierde en las pantallas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="w">
+    <h2 class="t t2">JUNTO CON LAS ESCENAS <span class="az">TE LLEVAS</span></h2>
+    <div class="bonus"><small>BONO 1</small><h3>Paso a paso para importar</h3><p>Pantalla por pantalla, en tu consola: dónde hacer clic para cargar la escena sin romper nada.</p><span class="inc">INCLUIDO</span></div>
+    <div class="bonus"><small>BONO 2</small><h3>Variaciones de la escena</h3><p>Culto, ensayo, prédica y evento: cómo guardarlas y cambiar sin rehacer todo.</p><span class="inc">INCLUIDO</span></div>
+    <div class="bonus"><small>BONO 3</small><h3>Checklist de la prueba de sonido</h3><p>Qué revisar de oído en 10 minutos después de importar la escena.</p><span class="inc">INCLUIDO</span></div>
+
+    <div class="preco" id="oferta">
+      <h2 class="t t2">PAQUETE <span class="az">ESCENA A MEDIDA</span></h2>
+      <ul>
+        <li>3 escenas armadas para tu consola y tu estilo</li>
+        <li>Canales nombrados, ganancia, +48V, pre-EQ, monitores y efectos</li>
+        <li>1 revisión por escena</li>
+        <li>Paso a paso para importar y hacer las variaciones</li>
+        <li>Checklist de la prueba de sonido</li>
+      </ul>
+      <div class="valor">US$ 15<small>pago único · hasta 3 escenas</small></div>
+      <a class="btn" id="comprar" href="#oferta">QUIERO MIS ESCENAS</a>
+      <div class="garantia"><b class="s">7<br>DIAS</b><p style="margin:0">Invierte sin miedo. Tienes <b>7 días de garantía</b> por Hotmart. Si no es para ti, pides el reembolso y recibes todo de vuelta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="t t2">PREGUNTAS</h2>
+    <div class="faq">
+      <details><summary>¿La escena ya deja el sonido perfecto?</summary><p>Es un punto de partida listo y ordenado. El ajuste final es de oído, en la prueba de sonido, y el checklist te muestra qué revisar.</p></details>
+      <details><summary>¿En cuánto tiempo la recibo?</summary><p>Hasta 48 horas hábiles después de enviar el pedido de cada escena.</p></details>
+      <details><summary>¿Necesito tener la consola encendida?</summary><p>No para que yo la arme. Solo necesitas la consola al momento de importar.</p></details>
+      <details><summary>¿Puedo pedir las 3 escenas de estilos diferentes?</summary><p>Sí. Por ejemplo: culto del domingo, culto de jóvenes y un evento.</p></details>
+      <details><summary>Mi consola no está en la lista.</summary><p>Por ahora atiendo las familias Ui, XR/MR, X32/M32 y Wing. Si la tuya es otra, escríbenos por WhatsApp al <a href="https://wa.me/5531998375028" style="color:inherit">+55 31 99837-5028</a> y lo vemos.</p></details>
+    </div>
+    <a class="btn" href="#oferta">QUIERO MIS ESCENAS</a>
+  </div>
+</section>
+
+<footer>Método FMA: Fuente, Mezcla, Alineación<br>Pantallas reales de los editores de las consolas. Soundcraft, Behringer y Midas son marcas de sus dueños.</footer>
+
+<script>
+(function(){const imgs=[...document.querySelectorAll('#tela img')], bs=[...document.querySelectorAll('.abas button')], nome=document.getElementById('tela-nome'); let i=0, auto=true;
+ function ir(n){i=n; imgs.forEach((im,k)=>im.classList.toggle('on',k===n)); bs.forEach((b,k)=>b.classList.toggle('on',k===n)); nome.textContent=bs[n].dataset.n;}
+ bs.forEach(b=>b.addEventListener('click',()=>{auto=false; ir(+b.dataset.i);}));
+ setInterval(()=>{ if(auto) ir((i+1)%imgs.length); },2600);})();
+const CHECKOUT = ''; // BORRADOR LATAM: checkout por definir
+const PIXEL = '2255204085029923'; // pixel da conta LATAM (decisão do Weslei 31/12)
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Escena a Medida ES'});}
+document.addEventListener('click',e=>{const a=e.target.closest('#comprar');if(a&&CHECKOUT){try{fbq('track','InitiateCheckout',{content_name:'Escena a Medida ES'})}catch(_){}}});
+document.querySelectorAll('a.btn').forEach(b=>{
+  if(CHECKOUT){ b.href = CHECKOUT + (location.search ? (CHECKOUT.includes('?')?'&':'?') + location.search.slice(1) : ''); }
+  else if(b.id==='comprar') b.addEventListener('click',e=>{e.preventDefault(); alert('Las plazas abren en instantes. ¡Vuelve en un momento!');});
+});
+</script>
+</body>
+</html>
