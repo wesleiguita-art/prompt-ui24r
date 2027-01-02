@@ -2,20 +2,28 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guia Prático da Equalização + IA</title>
+<style>
+body{margin:0;background:#08090c;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.c{max-width:440px;padding:28px 22px}
+h1{font-family:'Arial Black',Arial;font-size:26px;line-height:1.2;margin:0 0 14px}
+h1 span{background:#2f7bff;padding:0 8px}
+p{color:#c9cbd2;font-size:17px;line-height:1.45;margin:0 0 10px}
+ul{text-align:left;color:#e6e7ea;font-size:16px;line-height:1.5;padding-left:20px;margin:14px 0 22px}
+a.b{display:block;background:#128a43;color:#fff;padding:18px;border-radius:12px;font-weight:700;font-size:19px;text-decoration:none}
+a.s{display:inline-block;margin-top:18px;color:#9a9ca5;font-size:14px}
+</style></head><body><div class="c">
+<h1>O prompt agora vem <span>junto com o guia</span></h1>
+<p>A IA que monta a cena da sua mesa usa a base do meu Guia Prático da Equalização. Por isso agora eles vêm juntos.</p>
+<ul>
+<li>Prompt da IA que monta a cena (qualquer mesa), com PDF de como usar</li>
+<li>Guia Prático da Equalização Perfeita: as variações pra voz, bumbo e estilo</li>
+</ul>
+<a class="b" id="ir" href="https://pay.hotmart.com/S107270646T?src=reel-guia-ia&sck=manychat-prompt">Quero o guia + a IA</a>
+<a class="s" href="prompt-gratis.html">Só quero o prompt básico grátis</a>
+</div>
 <script>
-(function(){
-  var base='https://pay.hotmart.com/S107270646T';
-  var q=new URLSearchParams(location.search);
-  if(!q.get('src')) q.set('src','reel-guia-ia');
-  if(!q.get('sck')) q.set('sck','manychat-prompt');
-  q.delete('url');
-  var u=base+'?'+q.toString();
-  window.__destino=u;
-  try{ window.top.location.replace(u); }catch(e){ location.replace(u); }
-})();
+var q=new URLSearchParams(location.search);q.delete('url');
+if(!q.get('src'))q.set('src','reel-guia-ia');if(!q.get('sck'))q.set('sck','manychat-prompt');
+document.getElementById('ir').href='https://pay.hotmart.com/S107270646T?'+q.toString();
 </script>
-<style>body{margin:0;background:#08090c;color:#fff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}a{display:inline-block;margin-top:18px;background:#128a43;color:#fff;padding:16px 28px;border-radius:10px;font-weight:700;text-decoration:none;font-size:18px}</style>
-</head><body><div><div style="font-size:22px;font-weight:700">Abrindo o Guia + a IA que monta a cena…</div>
-<a id="ir" href="https://pay.hotmart.com/S107270646T?src=reel-guia-ia&sck=manychat-prompt">Se não abrir, toque aqui</a></div>
-<script>document.getElementById('ir').href=window.__destino||document.getElementById('ir').href;</script>
 </body></html>
